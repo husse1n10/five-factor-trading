@@ -1,0 +1,10 @@
+# Nasdaq and Cboe do not allow sharing their files, so keep them out of GitHub
+data/spy.csv
+data/VIX_History.csv
+
+# Private notes and files made by Python
+notes/
+results/sample/
+.venv/
+__pycache__/
+.pytest_cache/

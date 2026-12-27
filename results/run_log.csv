@@ -1,0 +1,2 @@
+time,part,buy_line,sell_line,allow_sell,stop_atr,target_atr,max_days,risk_per_trade,max_loss_month,max_loss_total,cost,profit_percent,largest_drop_percent,win_rate_percent,trades
+2026-12-27 16:16,Practice,0.5,-0.5,True,2,3,10,0.005,0.03,0.1,0.0002,1.74,-5.04,52.2,136
