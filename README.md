@@ -6,6 +6,29 @@ and decides: BUY, SELL or STAY OUT. It writes the reason for every decision.
 
 No real money is used. This is a hackathon project, not trading advice.
 
+## Results
+
+| | Practice (Oct 2017 to Dec 2022) | Unseen (Jan 2023 to Dec 2026) |
+|---|---|---|
+| Total profit, after costs | +1.74% | +3.33% |
+| Just holding SPY | +50.17% | +92.58% |
+| Trades | 136 | 103 |
+| Win rate | 52.2% | 47.6% |
+| Largest drop | -5.04% | -3.83% |
+| Months that reached the +0.5% target | 15 of 63 | 11 of 48 |
+
+![Balance over time](results/final/balance.png)
+
+The rules were frozen first. Then the unseen data was used once, and nothing was
+changed after it. The system made much less than holding SPY, and a profit this
+small can be luck. SELL trades lost money in both parts.
+
+- [Full report](results/final/report.md): profit by month and year, and every target
+- [All unseen trades](results/final/unseen_trades.csv), each one with its reason
+
+The reason for the first unseen trade, for example: "SELL. Trend -1, dip -1,
+fear +1, volume -1. Average -0.50. No big news on the next trading day."
+
 ## How to run it
 
 You need Python 3.11 or newer. On Windows, use Command Prompt.
