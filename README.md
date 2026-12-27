@@ -33,14 +33,17 @@ fear +1, volume -1. Average -0.50. No big news on the next trading day."
 
 You need Python 3.11 or newer. On Windows, use Command Prompt.
 
-**1. Install**
+**1. Get the code and install**
 
 ```
+git clone https://github.com/husse1n10/five-factor-trading.git
+cd five-factor-trading
 py -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+No Git? Press **Code**, then **Download ZIP** on GitHub, and open the folder.
 On Mac or Linux, use `python3 -m venv .venv` and `source .venv/bin/activate`.
 
 **2. Try it now, with made-up prices**
@@ -60,6 +63,9 @@ They are not in this repository, because Nasdaq and Cboe do not allow sharing th
 
 Nasdaq gives the last 10 years only. If you download it on a later day, the
 practice data starts later, so your numbers can be a little different.
+
+For example, a file that starts 3 to 10 trading days later gives +1.30% in
+practice, not +1.74%.
 
 **4. Run the backtest on practice data (2022 and older)**
 
@@ -99,6 +105,22 @@ the unseen data was used.
 
 The average of the four votes decides: +0.5 or more is BUY, -0.5 or less is SELL.
 
+### Why these factors, and did they help?
+
+The last two columns show the change in total profit, in points, from having the
+factor. Each one was measured by turning that factor off.
+
+| Factor | Why | Practice | Unseen |
+|---|---|---|---|
+| Trend | Big moves often last for months | +5.77 | +3.77 |
+| Dip | Fast moves often come back a little | -4.39 | +0.29 |
+| Fear | Fear often rises when prices fall | -0.58 | +3.29 |
+| Volume | It shows if buyers or sellers are stronger | +1.38 | +7.28 |
+| News day | Prices can jump on news, and the dates are public in advance | -1.49 | -1.43 |
+
+Small differences can be luck. No factor was removed after seeing these numbers,
+because that would only fit the rules to the past.
+
 ## The files
 
 | File | What it does |
@@ -117,7 +139,12 @@ The average of the four votes decides: +0.5 or more is BUY, -0.5 or less is SELL
 
 - One market and daily prices only.
 - Dividends are not counted. SELL trades pay no fee for borrowing shares.
-- A price gap can jump past the stop, so a trade can lose more than 0.5%.
+- A trade can lose more than 0.5%: a price gap can jump past the stop, and costs
+  come on top of it.
+- Jobs and CPI reports come out at 8:30 New York time, before the market opens at 9:30.
+  So the rule blocks the trade that starts after the news, not the one opened the day
+  before. This was found after the final test, so the rule was not changed.
+- The loss limits were never reached in this test, so it can't show if they help.
 - The news rule blocks new trades. It does not close a trade that is already open.
 - After a loss limit is hit, no new trades start, but an open trade keeps its own stop.
 - Emergency Fed meetings are not in the news file, because nobody knew them before.
