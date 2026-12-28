@@ -6,6 +6,9 @@ and decides: BUY, SELL or STAY OUT. It writes the reason for every decision.
 
 No real money is used. This is a hackathon project, not trading advice.
 
+- [Watch the demo video](https://youtu.be/Kqe93kPdmGw) (3 minutes)
+- [Read the proposal](Hussein_Hamdan_Proposal_Dumroo.pdf) (one page, with the AI log)
+
 ## Results
 
 | | Practice (Oct 2017 to Dec 2022) | Unseen (Jan 2023 to Dec 2026) |
@@ -104,6 +107,9 @@ the unseen data was used.
 | News day | no vote: it blocks new trades before a jobs report, CPI or Fed day | |
 
 The average of the four votes decides: +0.5 or more is BUY, -0.5 or less is SELL.
+
+The news day factor is my own idea. After a loss in my own trading, I learned
+never to trade the news.
 
 ### Why these factors, and did they help?
 

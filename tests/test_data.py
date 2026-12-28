@@ -67,3 +67,10 @@ def test_row_with_high_below_low_is_removed(folder):
 def test_news_is_counted_up_to_each_day(folder):
     market = data.load_market(folder, include_unseen=True)
     assert market["news_count"].tolist() == [1, 2, 2, 3]
+    
+    
+def test_missing_vix_uses_the_day_before(folder):
+    broken = VIX_TEXT.replace("12/30/2022,21.80,22.60,21.50,21.67\n", "")
+    (folder / "VIX_History.csv").write_text(broken)
+    market = data.load_market(folder)
+    assert market["vix"].iloc[-1] == 21.44
